@@ -1,0 +1,163 @@
+/* ============ RESET & BASE ============ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+html, body { overflow-x: clip; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img, svg { max-width: 100%; height: auto; display: block; }
+
+a { color: inherit; }
+
+ul, ol { list-style: none; }
+
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--ink);
+}
+
+::selection { background: var(--accent); color: var(--deep); }
+
+/* Focus ring visibile */
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--accent-strong);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -60px;
+  left: 16px;
+  z-index: 2000;
+  background: var(--deep);
+  color: var(--paper);
+  padding: 10px 18px;
+  border-radius: 0 0 8px 8px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: top 0.25s var(--ease);
+}
+.skip-link:focus { top: 0; }
+
+/* Progress bar (scroll-driven, solo se supportata) */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  z-index: 1200;
+  animation: progressScroll linear both;
+  animation-timeline: scroll();
+}
+@keyframes progressScroll { to { width: 100%; } }
+@supports not (animation-timeline: scroll()) { .progress-bar { display: none; } }
+
+/* ============ LAYOUT ============ */
+.container {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+section { padding-block: var(--section-pad); }
+
+/* ============ SECTION HEAD ============ */
+.section__head {
+  max-width: 720px;
+  margin-bottom: clamp(36px, 5vw, 56px);
+}
+
+.kicker {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+  margin-bottom: 14px;
+}
+
+.section__title {
+  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+  letter-spacing: -0.01em;
+}
+
+/* ============ BUTTONS ============ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px 28px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease),
+              background-color 0.25s var(--ease), color 0.25s var(--ease),
+              border-color 0.25s var(--ease);
+  touch-action: manipulation;
+}
+.btn svg { width: 18px; height: 18px; flex: 0 0 auto; }
+
+.btn--primary {
+  background: var(--primary-strong);
+  color: var(--paper);
+  box-shadow: var(--shadow-1);
+}
+.btn--primary:hover {
+  background: var(--deep);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+}
+.btn--primary:active { transform: translateY(0); }
+
+.btn--outline {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.btn--outline:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+.btn--outline:active { transform: translateY(0); }
+
+.btn--lg { min-height: 60px; padding: 16px 36px; font-size: 1.06rem; }
+
+/* ============ STARS ============ */
+.stars { display: inline-flex; gap: 3px; color: var(--accent); }
+.stars--lg { gap: 6px; color: var(--accent); }
+.on-deep .stars { color: var(--accent); }
+
+/* ============ REVEAL (default visibile, GSAP lo pre-nasconde) ============ */
+.reveal { opacity: 1; }
+
+/* ============ UTILITY ============ */
+.accent { font-style: italic; color: var(--accent-strong); }
